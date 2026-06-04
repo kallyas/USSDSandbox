@@ -4,6 +4,12 @@ A native Android tool for developers and testers to debug USSD workflows locally
 It mimics a real subscriber's cellular interaction with a USSD gateway and pairs it
 with a developer observability console.
 
+## Screenshots
+
+| Dialer | Environment | Network trace | Macros |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/Screenshot_20260604_093151.png" width="200" alt="Idle dialer with active config pill" /> | <img src="docs/Screenshot_20260604_093244.png" width="200" alt="Environment tab: protocol, endpoint, identity" /> | <img src="docs/Screenshot_20260604_093335.png" width="200" alt="Network trace log with a failed request" /> | <img src="docs/Screenshot_20260604_093303.png" width="200" alt="Saved macros and recorder" /> |
+
 ## Features
 
 - **Three protocol engines** (Strategy pattern): Africa's Talking (form-encoded,
