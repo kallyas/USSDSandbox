@@ -58,4 +58,7 @@ di                Koin module
 CI builds and tests every push (`.github/workflows/ci.yml`). Pushing a `v*` tag
 builds a signed AAB and uploads it to Google Play
 (`.github/workflows/release.yml`). See **[docs/RELEASING.md](docs/RELEASING.md)**
-for keystore generation, Play Console setup and the required GitHub secrets.
+for keystore generation, Play Console setup and the required GitHub secrets, and
+**[docs/PLAY_STORE_LISTING.md](docs/PLAY_STORE_LISTING.md)** for ready-made
+answers to the Play data-safety, content-rating and app-content questionnaires.
+The privacy policy is hosted on the `gh-pages` branch.
