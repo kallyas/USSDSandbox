@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  USSD message card with an asterisk (evoking *123#), drawn within the adaptive
+  icon safe zone (centre ~66dp of the 108dp viewport).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Speech-bubble tail (drawn first so the card overlaps its top edge). -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M42,66 L38,84 L58,70 Z" />
+
+    <!-- The USSD dialog card. -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M37,30 H71 A9,9 0 0 1 80,39 V65 A9,9 0 0 1 71,74 H37 A9,9 0 0 1 28,65 V39 A9,9 0 0 1 37,30 Z" />
+
+    <!-- Asterisk: three rounded bars at 0°, 60°, 120° around the card centre. -->
+    <group android:pivotX="54" android:pivotY="52" android:rotation="0">
+        <path
+            android:fillColor="#0AA6C9"
+            android:pathData="M43.2,48.8 H64.8 A3.2,3.2 0 0 1 64.8,55.2 H43.2 A3.2,3.2 0 0 1 43.2,48.8 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="52" android:rotation="60">
+        <path
+            android:fillColor="#0AA6C9"
+            android:pathData="M43.2,48.8 H64.8 A3.2,3.2 0 0 1 64.8,55.2 H43.2 A3.2,3.2 0 0 1 43.2,48.8 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="52" android:rotation="120">
+        <path
+            android:fillColor="#0AA6C9"
+            android:pathData="M43.2,48.8 H64.8 A3.2,3.2 0 0 1 64.8,55.2 H43.2 A3.2,3.2 0 0 1 43.2,48.8 Z" />
+    </group>
+</vector>

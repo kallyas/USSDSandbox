@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cyan asterisk shown on the splash screen, sized to fit the circular mask. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="0">
+        <path
+            android:fillColor="#4FC3F7"
+            android:pathData="M27,49 H81 A5,5 0 0 1 81,59 H27 A5,5 0 0 1 27,49 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="60">
+        <path
+            android:fillColor="#4FC3F7"
+            android:pathData="M27,49 H81 A5,5 0 0 1 81,59 H27 A5,5 0 0 1 27,49 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="120">
+        <path
+            android:fillColor="#4FC3F7"
+            android:pathData="M27,49 H81 A5,5 0 0 1 81,59 H27 A5,5 0 0 1 27,49 Z" />
+    </group>
+</vector>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour silhouette (an asterisk) for Android 13+ themed icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="0">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36,50 H72 A4,4 0 0 1 72,58 H36 A4,4 0 0 1 36,50 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="60">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36,50 H72 A4,4 0 0 1 72,58 H36 A4,4 0 0 1 36,50 Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="120">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36,50 H72 A4,4 0 0 1 72,58 H36 A4,4 0 0 1 36,50 Z" />
+    </group>
+</vector>
