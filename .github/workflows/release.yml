@@ -7,10 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       track:
-        description: 'Google Play track'
-        type: choice
-        options: [ internal, alpha, beta, production ]
-        default: internal
+        description: 'Play track name or closed-testing track ID'
+        type: string
+        default: '4700365322338022703'
 
 permissions:
   contents: read
@@ -55,7 +54,9 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.iden.ussdsandbox
           releaseFiles: app/build/outputs/bundle/release/app-release.aab
-          track: ${{ github.event.inputs.track || 'internal' }}
+          # Closed testing track (created in Play Console). Tag pushes use this
+          # default; manual runs can override with another track name/ID.
+          track: ${{ github.event.inputs.track || '4700365322338022703' }}
           status: completed
 
       - name: Upload AAB artifact

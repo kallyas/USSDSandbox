@@ -123,12 +123,14 @@ versionName = "1.1"
 
 Then either:
 
-- **Tag a release** — builds and uploads to the `internal` track:
+- **Tag a release** — builds and uploads to the closed testing track
+  (ID `4700365322338022703`, the workflow default):
   ```bash
   git tag v1.1 && git push origin v1.1
   ```
-- **Run manually** — Actions → *Release to Google Play* → *Run workflow*, and pick
-  the track (`internal`, `alpha`, `beta`, `production`).
+- **Run manually** — Actions → *Release to Google Play* → *Run workflow*, and
+  optionally override the track (a name like `internal`/`alpha`/`beta`/`production`,
+  or another closed-testing track ID).
 
 The workflow decodes the keystore, runs `bundleRelease`, uploads the AAB to Play,
 and also attaches the AAB as a build artifact.
