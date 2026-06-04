@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — USSD Mobile Simulator</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem;
+      color: #1a1a1a; background: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6e6e6; background: #15181c; }
+      a { color: #4fc3f7; }
+      code { background: #272c34; }
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .muted { color: #888; font-size: 0.9rem; }
+    code { background: #f0f0f0; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="muted">USSD Mobile Simulator &middot; Last updated: 4 June 2026</p>
+
+  <p>
+    USSD Mobile Simulator ("the app") is a developer tool for locally testing and
+    debugging USSD workflows against a USSD gateway endpoint that you configure.
+    This policy explains what data the app handles. In short: <strong>the app does
+    not collect, transmit, or share any personal data with the developer or any
+    third party.</strong>
+  </p>
+
+  <h2>Data we collect</h2>
+  <p>
+    <strong>None.</strong> The app has no account system, no analytics, no
+    advertising, and no third-party trackers or SDKs that collect data. The
+    developer receives no information from your use of the app.
+  </p>
+
+  <h2>Data stored on your device</h2>
+  <p>
+    All configuration you enter stays on your device (in the app's local database
+    and preferences) and is never sent to us. This may include:
+  </p>
+  <ul>
+    <li>Target gateway URLs / environment endpoints you add.</li>
+    <li>Mock subscriber profiles — test phone numbers (MSISDN), network codes and
+      service shortcodes that you type in for simulation.</li>
+    <li>Saved automation macros, which may contain test input sequences (for
+      example a sample PIN you choose to record).</li>
+    <li>An in-memory log of the requests and responses exchanged during a session,
+      kept only while the app is running for debugging.</li>
+  </ul>
+  <p>
+    These values are intended to be <em>mock/test data</em> that you supply. Please
+    do not enter real personal credentials you wish to keep confidential.
+  </p>
+
+  <h2>Network communication</h2>
+  <p>
+    When you start a session, the app sends requests <strong>only to the endpoint
+    URL you configure</strong> (typically your own USSD gateway or a local test
+    server). The app does not route any data to the developer or to other third
+    parties. You are responsible for the privacy practices of any endpoint you
+    point the app at.
+  </p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><code>INTERNET</code> — to send test requests to the endpoint you configure.</li>
+    <li><code>ACCESS_NETWORK_STATE</code> — to determine network availability.</li>
+  </ul>
+
+  <h2>Data retention and deletion</h2>
+  <p>
+    Locally stored configuration persists until you delete it in the app, clear the
+    app's storage, or uninstall the app. Uninstalling removes all data the app has
+    stored on your device. Trace logs are not persisted and are cleared when the
+    app is closed.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    The app is a developer utility and is not directed to children under 13.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    We may update this policy from time to time. Material changes will be reflected
+    by updating the "Last updated" date above.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    For any questions about this policy, contact:
+    <a href="mailto:identumu@gmail.com">identumu@gmail.com</a>.
+  </p>
+</body>
+</html>
