@@ -20,7 +20,7 @@ fun releaseSecret(envKey: String, propKey: String): String? =
 android {
     namespace = "com.iden.ussdsandbox"
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 1
         }
     }

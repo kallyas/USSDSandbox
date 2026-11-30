@@ -1,30 +1,25 @@
 package com.iden.ussdsandbox.ui.theme
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 
 /**
- * A fixed dark scheme. The simulator deliberately controls its own surface
- * colours (bright device canvas vs. charcoal HUD via [SimulatorColors]), so
- * dynamic/system theming is intentionally disabled for visual consistency.
+ * Material 3 Expressive theme with the app's own brand scheme (not wallpaper
+ * colours, so the app looks the same on every device), following the system
+ * light/dark setting and using the expressive (springy) motion scheme.
  */
-private val SimulatorScheme = darkColorScheme(
-    primary = SimulatorColors.HudAccent,
-    onPrimary = SimulatorColors.DeviceFrame,
-    background = SimulatorColors.CanvasBackground,
-    surface = SimulatorColors.HudSurface,
-    onSurface = SimulatorColors.HudTextPrimary,
-    error = SimulatorColors.StatusError,
-)
-
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun USSDSandboxTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = SimulatorScheme,
-        typography = Typography,
+    MaterialExpressiveTheme(
+        colorScheme = if (darkTheme) DarkScheme else LightScheme,
+        motionScheme = MotionScheme.expressive(),
         content = content,
     )
 }
