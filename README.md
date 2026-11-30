@@ -6,26 +6,26 @@ with a developer observability console.
 
 ## Screenshots
 
-| Dialer | Environment | Network trace | Macros |
+| Dial | Session | Logs | Settings |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/Screenshot_20260604_093151.png" width="200" alt="Idle dialer with active config pill" /> | <img src="docs/Screenshot_20260604_093244.png" width="200" alt="Environment tab: protocol, endpoint, identity" /> | <img src="docs/Screenshot_20260604_093335.png" width="200" alt="Network trace log with a failed request" /> | <img src="docs/Screenshot_20260604_093303.png" width="200" alt="Saved macros and recorder" /> |
+| <img src="docs/screenshots/dial-light.png" width="200" alt="Dialer with service code, Dial button and saved flows" /> | <img src="docs/screenshots/session-light.png" width="200" alt="Live USSD session showing a CON menu with a reply field" /> | <img src="docs/screenshots/logs-light.png" width="200" alt="Logs tab with an expanded request and response" /> | <img src="docs/screenshots/settings-light.png" width="200" alt="Settings: endpoint, protocol and subscriber" /> |
+
+| Session end | Dark mode | Dark session |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/end-light.png" width="200" alt="END screen with Save flow and Done" /> | <img src="docs/screenshots/dial-dark.png" width="200" alt="Dialer in dark mode" /> | <img src="docs/screenshots/session-dark.png" width="200" alt="USSD session in dark mode" /> |
 
 ## Features
 
 - **Three protocol engines** (Strategy pattern): Africa's Talking (form-encoded,
   cumulative `*`-separated text), MTN Direct (JSON), Airtel Direct (JSON), plus a
   configurable custom JSON/regex mapper.
-- **High-fidelity USSD dialog** that swaps between `CON` (input) and `END` (final)
-  states in real time, driven purely by the gateway payload.
+- **Inline USSD session** that switches between `CON` (reply) and `END` (final)
+  states, driven purely by the gateway payload.
 - **Zero-crash network layer** — every `500`, bad payload, timeout or socket drop is
-  caught and surfaced as an in-app warning, never a crash.
-- **Network interceptor** — synthetic latency (0–8000 ms) and HTTP/socket fault
-  injection for resilience testing.
-- **Developer HUD** — real-time trace log with copyable request/response frames,
-  environment configs, and saved automation macros.
-- **Time-travel debugging** — rewind to any prior step and branch with a new input.
-- **Local persistence** (Room) for target URLs, mock profiles and macros; the live
-  configuration is remembered across launches.
+  caught and shown in-app, never a crash.
+- **Logs** — every request/response with headers, bodies and errors, copyable.
+- **Saved flows** — save a finished session's replies and replay them with one tap.
+- **Material 3 Expressive UI** with a consistent brand colour scheme in light and dark mode.
 
 ## Tech stack
 
@@ -44,7 +44,7 @@ Room · OkHttp · Gson.
 
 Or open the project in Android Studio and run the `app` configuration.
 
-Point the simulator at your gateway from the **Developer HUD → Environment** tab
+Point the simulator at your gateway from the **Settings** tab
 (`http://10.0.2.2:8000/ussd` reaches your host machine from the emulator).
 
 ## Architecture
@@ -52,16 +52,18 @@ Point the simulator at your gateway from the **Developer HUD → Environment** t
 ```
 domain/model      Immutable state (UssdUiState), settings, protocol enums
 data/parser       UssdResponseParser strategy + per-gateway implementations
-data/network      Resilient OkHttp client (never throws) + fault injection
-data/local        Room database, DAOs, settings store
-data/repository   Step orchestration + config CRUD
-ui                Single ViewModel → StateFlow<UssdUiState>; Compose UI
+data/network      Resilient OkHttp client (never throws)
+data/local        Room database (saved flows), settings store
+data/repository   Step orchestration + saved flows
+ui                Single ViewModel → StateFlow<UssdUiState>; Dial / Logs / Settings tabs
 di                Koin module
 ```
 
 ## Releasing
 
-CI builds and tests every push (`.github/workflows/ci.yml`). Pushing a `v*` tag
-builds a signed AAB and uploads it to Google Play
-(`.github/workflows/release.yml`). The privacy policy is hosted on the `gh-pages`
+CI builds and tests every push (`.github/workflows/ci.yml`). Pushing a version tag
+(`git tag v1.2.0 && git push origin v1.2.0`) builds a signed AAB + APK, uploads the
+AAB to Google Play, and publishes a GitHub Release with both files attached
+(`.github/workflows/release.yml`). Versions come from the tag; see
+[docs/RELEASING.md](docs/RELEASING.md). The privacy policy is hosted on the `gh-pages`
 branch.
