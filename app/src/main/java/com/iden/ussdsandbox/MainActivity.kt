@@ -5,11 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
 import com.iden.ussdsandbox.ui.UssdSimulatorScreen
-import com.iden.ussdsandbox.ui.theme.SimulatorColors
 import com.iden.ussdsandbox.ui.theme.USSDSandboxTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,12 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             USSDSandboxTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = SimulatorColors.CanvasBackground,
-                ) {
-                    UssdSimulatorScreen()
-                }
+                UssdSimulatorScreen()
             }
         }
     }

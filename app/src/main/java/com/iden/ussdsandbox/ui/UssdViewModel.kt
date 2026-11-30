@@ -4,15 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.iden.ussdsandbox.data.local.SettingsStore
 import com.iden.ussdsandbox.data.local.entity.MacroEntity
-import com.iden.ussdsandbox.data.local.entity.MockProfileEntity
-import com.iden.ussdsandbox.data.local.entity.TargetConfigEntity
 import com.iden.ussdsandbox.data.repository.ConfigRepository
 import com.iden.ussdsandbox.data.repository.UssdRepository
 import com.iden.ussdsandbox.domain.model.CustomParserConfig
-import com.iden.ussdsandbox.domain.model.FaultMode
 import com.iden.ussdsandbox.domain.model.OperatorCode
 import com.iden.ussdsandbox.domain.model.ProtocolStrategy
-import com.iden.ussdsandbox.domain.model.SessionSnapshot
 import com.iden.ussdsandbox.domain.model.SimulatorSettings
 import com.iden.ussdsandbox.domain.model.TraceLevel
 import com.iden.ussdsandbox.domain.model.TraceLog
@@ -30,8 +26,7 @@ import java.util.UUID
 
 /**
  * Single source of truth for the simulator. Drives the unified [UssdUiState]
- * state machine, owns the time-travel snapshot stack, records every exchange to
- * the trace log, and exposes the persisted config lists.
+ * state machine, records every exchange to the trace log, and exposes saved flows.
  *
  * A [CoroutineExceptionHandler] guarantees that even a wholly unexpected throw is
  * rendered as an in-app warning rather than a process crash.
@@ -52,15 +47,8 @@ class UssdViewModel(
     private val _traceLogs = MutableStateFlow<List<TraceLog>>(emptyList())
     val traceLogs: StateFlow<List<TraceLog>> = _traceLogs.asStateFlow()
 
-    private val _history = MutableStateFlow<List<SessionSnapshot>>(emptyList())
-    val history: StateFlow<List<SessionSnapshot>> = _history.asStateFlow()
-
-    val targets: StateFlow<List<TargetConfigEntity>> =
-        configRepository.targets.stateInList()
-    val profiles: StateFlow<List<MockProfileEntity>> =
-        configRepository.profiles.stateInList()
-    val macros: StateFlow<List<MacroEntity>> =
-        configRepository.macros.stateInList()
+    val macros: StateFlow<List<MacroEntity>> = configRepository.macros
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** Keystrokes successfully committed so far this session (excludes the dial). */
     private val committedInputs = mutableListOf<String>()
@@ -75,7 +63,6 @@ class UssdViewModel(
     }
 
     init {
-        viewModelScope.launch(crashGuard) { configRepository.seedIfEmpty() }
         // Persist every settings change so nothing has to be re-entered next launch.
         viewModelScope.launch(crashGuard) {
             _settings.collect { settingsStore.save(it) }
@@ -90,7 +77,6 @@ class UssdViewModel(
     private suspend fun startSession() {
         sessionId = "SESS_" + UUID.randomUUID().toString().substring(0, 8).uppercase()
         committedInputs.clear()
-        _history.value = emptyList()
         _uiState.value = UssdUiState(activeSessionId = sessionId, isLoading = true)
         executeStep(currentInput = "", isNewSession = true)
     }
@@ -148,7 +134,6 @@ class UssdViewModel(
             errorMessage = null,
         )
         _uiState.value = newState
-        pushSnapshot(currentInput.takeIf { it.isNotBlank() }, newState)
         return !outcome.isSessionClosed
     }
 
@@ -164,36 +149,7 @@ class UssdViewModel(
     private fun resetSession() {
         sessionId = null
         committedInputs.clear()
-        _history.value = emptyList()
         _uiState.value = UssdUiState()
-    }
-
-    // endregion
-
-    // region — Time-travel debugging -------------------------------------------
-
-    private fun pushSnapshot(triggeringInput: String?, state: UssdUiState) {
-        _history.update { stack ->
-            stack + SessionSnapshot(
-                stepIndex = stack.size,
-                inputs = committedInputs.toList(),
-                uiState = state,
-                triggeringInput = triggeringInput,
-            )
-        }
-    }
-
-    /**
-     * Rewinds to a previously visited step. The input stack and rendered dialog
-     * are restored to that frame so the tester can branch with a different reply
-     * without restarting the whole session.
-     */
-    fun timeTravelTo(snapshot: SessionSnapshot) {
-        if (sessionId == null) return
-        committedInputs.clear()
-        committedInputs.addAll(snapshot.inputs)
-        _history.update { it.take(snapshot.stepIndex + 1) }
-        _uiState.value = snapshot.uiState.copy(isLoading = false, errorMessage = null)
     }
 
     // endregion
@@ -220,43 +176,11 @@ class UssdViewModel(
     fun setPhoneNumber(value: String) = _settings.update { it.copy(phoneNumber = value) }
     fun setServiceCode(value: String) = _settings.update { it.copy(serviceCode = value) }
     fun setOperator(operator: OperatorCode) = _settings.update { it.copy(operator = operator) }
-    fun setLatency(ms: Long) = _settings.update { it.copy(syntheticLatencyMs = ms) }
-    fun setFaultMode(mode: FaultMode) = _settings.update { it.copy(faultMode = mode) }
     fun setCustomConfig(config: CustomParserConfig) = _settings.update { it.copy(customConfig = config) }
-
-    fun applyTarget(target: TargetConfigEntity) = _settings.update {
-        it.copy(
-            targetUrl = target.url,
-            strategy = runCatching { ProtocolStrategy.valueOf(target.strategy) }
-                .getOrDefault(it.strategy),
-        )
-    }
-
-    fun applyProfile(profile: MockProfileEntity) = _settings.update {
-        val operator = OperatorCode.DEFAULTS.firstOrNull { op -> op.code == profile.networkCode }
-            ?: OperatorCode(profile.networkCode, "Custom")
-        it.copy(
-            phoneNumber = profile.msisdn,
-            serviceCode = profile.serviceCode,
-            operator = operator,
-        )
-    }
 
     // endregion
 
-    // region — Persisted config CRUD -------------------------------------------
-
-    fun saveTarget(target: TargetConfigEntity) =
-        viewModelScope.launch(crashGuard) { configRepository.saveTarget(target) }
-
-    fun deleteTarget(target: TargetConfigEntity) =
-        viewModelScope.launch(crashGuard) { configRepository.deleteTarget(target) }
-
-    fun saveProfile(profile: MockProfileEntity) =
-        viewModelScope.launch(crashGuard) { configRepository.saveProfile(profile) }
-
-    fun deleteProfile(profile: MockProfileEntity) =
-        viewModelScope.launch(crashGuard) { configRepository.deleteProfile(profile) }
+    // region — Saved flows -----------------------------------------------------
 
     fun saveMacro(macro: MacroEntity) =
         viewModelScope.launch(crashGuard) { configRepository.saveMacro(macro) }
@@ -296,9 +220,6 @@ class UssdViewModel(
     }
 
     // endregion
-
-    private fun <T> kotlinx.coroutines.flow.Flow<List<T>>.stateInList(): StateFlow<List<T>> =
-        stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private companion object {
         const val MAX_LOGS = 500
