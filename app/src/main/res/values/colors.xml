@@ -8,6 +8,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Splash screen: matches the app's dark device canvas. -->
-    <color name="splash_background">#FF15181C</color>
+    <!-- Splash screen: the brand scheme's dark surface. -->
+    <color name="splash_background">#FF0F1417</color>
+    <!-- Matches the Compose surface colour so there is no flash before first frame. -->
+    <color name="window_background">#FFF6FAFE</color>
 </resources>

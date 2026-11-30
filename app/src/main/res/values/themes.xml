@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.USSDSandbox" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Light window theme: dark status/nav bar icons. Overridden in values-night. -->
+    <style name="Theme.USSDSandbox" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 
     <!-- Applied to the launcher activity; hands off to Theme.USSDSandbox after launch. -->
     <style name="Theme.USSDSandbox.Splash" parent="Theme.SplashScreen">
