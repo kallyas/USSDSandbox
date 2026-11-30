@@ -29,13 +29,13 @@ class UssdRepository(
     ): StepOutcome {
         val parser = parserFactory.create(settings.strategy, settings.customConfig)
         val request = parser.buildRequestBody(settings.targetUrl, context, currentInput)
-        val exchange = networkClient.execute(request, settings.syntheticLatencyMs, settings.faultMode)
+        val exchange = networkClient.execute(request)
 
-        // 1. Transport failure (timeout, refused, simulated socket drop).
+        // 1. Transport failure (timeout, refused, reset).
         if (exchange.isTransportFailure) {
             return failure(settings, exchange, GENERIC_NETWORK_ERROR)
         }
-        // 2. Non-2xx HTTP status (real 500 or injected fault code).
+        // 2. Non-2xx HTTP status.
         if (!exchange.isHttpSuccess) {
             return failure(settings, exchange, "Gateway returned HTTP ${exchange.statusCode}.")
         }

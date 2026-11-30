@@ -39,11 +39,10 @@ val appModule = module {
     // Persistence
     single<UssdDatabase> {
         Room.databaseBuilder(androidContext(), UssdDatabase::class.java, UssdDatabase.NAME)
+            .addMigrations(UssdDatabase.MIGRATION_1_2)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
     }
-    single { get<UssdDatabase>().targetConfigDao() }
-    single { get<UssdDatabase>().mockProfileDao() }
     single { get<UssdDatabase>().macroDao() }
     single { SettingsStore(androidContext(), get()) }
 
@@ -51,7 +50,7 @@ val appModule = module {
     single { UssdParserFactory(get()) }
     single { UssdNetworkClient(get(), get()) }
     single { UssdRepository(get(), get()) }
-    single { ConfigRepository(get(), get(), get()) }
+    single { ConfigRepository(get()) }
 
     // Presentation
     viewModel { UssdViewModel(get(), get(), get()) }
