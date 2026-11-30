@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       track:
-        description: 'Play track name or closed-testing track ID'
+        description: 'Play track: internal, alpha (closed testing), beta or production'
         type: string
-        default: '4700365322338022703'
+        default: 'alpha'
 
 permissions:
   contents: read
@@ -107,9 +107,9 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.iden.ussdsandbox
           releaseFiles: dist/*.aab
-          # Closed testing track (created in Play Console). Tag pushes use this
-          # default; manual runs can override with another track name/ID.
-          track: ${{ github.event.inputs.track || '4700365322338022703' }}
+          # The Play API takes track names, not Console track IDs. Tag pushes use
+          # alpha (closed testing); manual runs can pick another track.
+          track: ${{ github.event.inputs.track || 'alpha' }}
           status: completed
 
   github-release:

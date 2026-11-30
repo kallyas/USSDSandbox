@@ -125,11 +125,11 @@ Then either:
   git tag v1.1.0 && git push origin v1.1.0
   ```
   This builds a signed AAB + APK, uploads the AAB to the closed testing track
-  (ID `4700365322338022703`), and publishes a **GitHub Release** named after the
+  (`alpha`), and publishes a **GitHub Release** named after the
   version with both files attached and auto-generated release notes.
 - **Run manually** — Actions → *Release* → *Run workflow*, and optionally override
-  the track (a name like `internal`/`alpha`/`beta`/`production`, or another
-  closed-testing track ID). Run it from a tag to get the tag's version and a GitHub
+  the track: `internal`, `alpha`, `beta` or `production`. The Play API only
+  accepts these names, not the numeric track IDs shown in Play Console. Run it from a tag to get the tag's version and a GitHub
   Release; from a branch it uses `0.0.<run number>`, which Play will reject once a
   tagged release with a higher code exists.
 
